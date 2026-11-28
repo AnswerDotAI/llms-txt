@@ -1,7 +1,7 @@
 ---
 title: "How to help LLMs understand your nbdev project"
 date: 2025-01-20
-date-modified: 2026-08-10
+date-modified: 2026-11-28
 author: "Radek Osmulski"
 description: "A practical guide to making your nbdev library agent-friendly using llms.txt, with automation techniques and implementation examples."
 ---
@@ -61,7 +61,7 @@ Below are a few ideas on how to make writing the description feel even more seam
 
 ### Adding resource sections
 
-After the optional description, you can include zero or more sections starting with an H2 heading and containing links to supplementary resources.
+After the optional description, you can include zero or more sections starting with an H2 heading, an optional short summary paragraph, and links to supplementary resources.
 
 Markdown files are strongly recommended here as they offer a good balance of structure and readability. You could attempt linking to other formats, but your results may vary. For instance, HTML tends to be verbose, and formats like CSV rarely contain information that lends itself well to documenting functionality.
 
@@ -78,74 +78,20 @@ Here's an example of what this section might look like:
 - [Todo app](https://host/adv_app.py)
 ```
 
-### The Optional section
-
-If you'd like to, you can include a section with `Optional` as the heading. Use it for secondary resources: things an agent only needs for a deeper dive, and can skip when context is tight.
-
-Here is a small example of the `Optional` section:
-
-```markdown
-## Optional
-
-- [Starlette docs](https://host/starlette-sml.md): A subset of the Starlette docs
-```
-
-Your `llms.txt` file is now complete! Time to give yourself a pat on the back for a job well done and let's move on to the next, automated step.
-
-## Enhancing context with API reference
-
-While LLMs generally understand high-level concepts, they often struggle with implementation details, especially when their training data is outdated. Providing a comprehensive list of your library's symbols - functions, classes, and their documentation - helps bridge this gap.
-
-This is where the [pysym2md](https://github.com/AnswerDotAI/pysym2md) library enters the picture. It generates a complete API reference in Markdown, extracting existing docstrings along the way.
-
-This is a short excerpt from the [apilist.txt](https://fastcore.fast.ai/apilist.txt) for `fastcore`:
-
-```markdown
-# fastcore Module Documentation
-
-## fastcore.ansi
-
-> Filters for processing ANSI colors.
-
-- `def strip_ansi(source)`
-    Remove ANSI escape codes from text.
-
-- `def ansi2html(text)`
-    Convert ANSI colors to HTML colors.
-
-- `def ansi2latex(text)`
-    Convert ANSI colors to LaTeX colors.
-```
-
-The tool works great even with larger libraries. For instance, generating the API reference for numpy requires just one command:
-
-```bash
-pysym2md numpy
-```
-
-To implement this in your project, generate an `apilist.txt`, serve it alongside your documentation, and reference it from your `llms.txt` file.
+Your `llms.txt` file is now complete! Let's configure nbdev to serve it alongside your docs.
 
 ## Configuration
 
-The final step is to configure your nbdev project to generate and serve these files. This requires three changes:
+Place `llms.txt` in your `nbs` directory and ensure Quarto copies `.txt` files into the published site in `nbs/_quarto.yml`:
 
-1. Add your `llms.txt` file to the `nbs` directory of your project.
-
-2. Add the required dependencies to `settings.ini`:
-```
-dev_requirements = pysym2md
-```
-3. Configure Quarto's build process in `nbs/_quarto.yml`:
-```
+```yaml
 project:
   type: website
-  pre-render:
-    - pysym2md --output-file apilist.txt nbdev
   resources:
     - "*.txt"
 ```
 
-Remember to manually add a link to the generated `apilist.txt` in your `llms.txt` file. Once you commit these changes and rebuild your docs, your library will be ready for deeper, more accurate conversations with LLMs!
+Because nbdev publishes `.html.md` versions of every notebook and Quarto page alongside HTML by default, links to your module and guide pages in `llms.txt` work automatically once you commit these changes and rebuild your docs.
 
 ## Learning from examples
 
