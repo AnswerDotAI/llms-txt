@@ -21,8 +21,8 @@ Here are our weekly hours:
 
 ## Menus
 
-- [Lunch Menu](https://host/lunch.html.md): Our lunch menu served from 11am to 4pm every day.
-- [Dinner Menu](https://host/dinner.html.md): Our dinner menu served from 4pm to 9pm every day.
+- [Lunch Menu](https://host/lunch.md): Our lunch menu served from 11am to 4pm every day.
+- [Dinner Menu](https://host/dinner.md): Our dinner menu served from 4pm to 9pm every day.
 
 ## Desserts
 

@@ -71,7 +71,7 @@ Here's an example of what this section might look like:
 ## Docs
 
 - [Surreal](https://host/README.md): Tiny jQuery alternative with Locality of Behavior
-- [FastHTML quick start](https://host/quickstart.html.md): An overview of FastHTML features
+- [FastHTML quick start](https://host/quickstart.md): An overview of FastHTML features
 
 ## Examples
 
@@ -91,7 +91,7 @@ project:
     - "*.txt"
 ```
 
-Because nbdev publishes `.html.md` versions of every notebook and Quarto page alongside HTML by default, links to your module and guide pages in `llms.txt` work automatically once you commit these changes and rebuild your docs.
+Because nbdev publishes `.md` versions of every notebook and Quarto page alongside HTML by default, links to your module and guide pages in `llms.txt` work automatically once you commit these changes and rebuild your docs.
 
 ## Learning from examples
 

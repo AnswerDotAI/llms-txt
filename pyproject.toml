@@ -18,10 +18,9 @@ dependencies = ['fastcore>=1.12.9', 'mistletoe']
 Repository = "https://github.com/AnswerDotAI/llms-txt"
 Documentation = "https://llmstxt.org/"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 llms_txt = "llms_txt._modidx:d"
-
-
 [project.scripts]
 llms_txt2html = "llms_txt.txt2html:main"
 
@@ -31,15 +30,66 @@ version = {attr = "llms_txt.__version__"}
 [tool.setuptools.packages.find]
 include = ["llms_txt"]
 
-[tool.nbdev]
-allowed_metadata_keys = ['solveit']
-allowed_cell_metadata_keys = ['solveit_ai']
-
 [tool.chkstyle]
 skip_paths = ["_modidx.py"]
 
-[tool.docs]
-pages = ["changes.qmd"]
-Code = ["00_intro.ipynb", "01_core.ipynb", ["JavaScript", "llmstxt-js.html"]]
-"Editors and IDEs" = ["ed.qmd"]
-Tutorials = ["domains.qmd", "nbdev.qmd"]
+[tool.fastship]
+allowed-metadata-keys = ['solveit']
+allowed-cell-metadata-keys = ['solveit_ai']
+math = "dollars"
+title = "llms-txt"
+site-url = "https://llmstxt.org"
+favicon = "favicon.ico"
+description = "The /llms.txt file, helping language models use your website"
+open-graph = true
+toc = true
+css = "styles.css"
+
+[tool.fastship.twitter-card]
+creator = "@jeremyphoward"
+site = "@answerdotai"
+image = "https://llmstxt.org/sample.png"
+
+[[tool.fastship.sidebar-links]]
+href = "index.html"
+
+[[tool.fastship.sidebar-links]]
+href = "changes.html"
+
+[[tool.fastship.sidebar-links]]
+text = "Code"
+
+[[tool.fastship.sidebar-links.children]]
+href = "intro.html"
+
+[[tool.fastship.sidebar-links.children]]
+href = "core.html"
+
+[[tool.fastship.sidebar-links.children]]
+text = "JavaScript"
+href = "llmstxt-js.html"
+
+[[tool.fastship.sidebar-links]]
+text = "Editors and IDEs"
+
+[[tool.fastship.sidebar-links.children]]
+href = "ed.html"
+
+[[tool.fastship.sidebar-links]]
+text = "Tutorials"
+
+[[tool.fastship.sidebar-links.children]]
+href = "domains.html"
+
+[[tool.fastship.sidebar-links.children]]
+href = "nbdev.html"
+
+[[tool.fastship.tools]]
+icon = "github"
+href = "https://github.com/answerdotai/llms-txt"
+label = "GitHub"
+
+[[tool.fastship.tools]]
+icon = "x"
+href = "https://x.com/answerdotai"
+label = "Fast.ai Twitter"
