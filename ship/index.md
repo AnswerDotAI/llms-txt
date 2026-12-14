@@ -31,6 +31,8 @@ To help clients find these files, we recommend using standard link relations: `r
 Link: </docs/page.md>; rel="alternate"; type="text/markdown", </docs/llms.txt>; rel="describedby"
 ```
 
+A page's `rel="describedby"` link says which llms.txt describes that page. The file can be on another path or another website. For example, a page on `shop.example` can point to `https://files.example/shop/llms.txt`. Agents should read it as well as the llms.txt that covers the page by path. This helps sites whose hosting platform writes their `/llms.txt`. Only `<link>` elements and `Link:` headers count, not links in the page's text.
+
 The [FastHTML project](https://fastht.ml) follows these two proposals for its documentation. For instance, here is the [FastHTML docs llms.txt](https://www.fastht.ml/docs/llms.txt), placed at `/docs/` to cover just the documentation pages. And here is an example of a [regular HTML docs page](https://www.fastht.ml/docs/tutorials/by_example.html), along with exact same URL but with [a .md extension](https://www.fastht.ml/docs/tutorials/by_example.md).
 
 Agents are expected to view or search `llms.txt` to find the information they need, then follow the relevant links. The links in an llms.txt file should therefore point to LLM-friendly content, such as the markdown versions of pages described above. The file itself stays small enough to fit in context. The detail lives behind the links, and is fetched only when needed.
