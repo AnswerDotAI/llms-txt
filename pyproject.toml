@@ -4,7 +4,6 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llms-txt"
-dynamic = ["version"]
 description = "The /llms.txt file, helping language models use your website"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -13,6 +12,7 @@ authors = [{name = "Jeremy Howard", email = "github@jhoward.fastmail.fm"}]
 keywords = ['nbdev', 'jupyter', 'notebook', 'python', 'LLMs', 'NLP']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['fastcore>=1.12.9', 'mistletoe']
+version = "0.0.8"
 
 [project.urls]
 Repository = "https://github.com/AnswerDotAI/llms-txt"
@@ -23,9 +23,6 @@ Documentation = "https://llmstxt.org/"
 llms_txt = "llms_txt._modidx:d"
 [project.scripts]
 llms_txt2html = "llms_txt.txt2html:main"
-
-[tool.setuptools.dynamic]
-version = {attr = "llms_txt.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["llms_txt"]
