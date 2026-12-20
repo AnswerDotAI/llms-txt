@@ -79,6 +79,7 @@ This public index covers documentation only.
 ## Reference
 
 - [REST API](api/reference.md): Available operations and their requirements.
+- [CLI commands](cli/commands.md): Commands, options, and workspace requirements.
 - [MCP connection guide](mcp/overview.md): Connect a client using the service's supported authentication flow.
 
 ## Optional
@@ -86,7 +87,7 @@ This public index covers documentation only.
 - [Usage limits](reference/limits.md): Quotas, pagination, and error responses.
 ```
 
-The [public MCP connection guide for ClosedLoop AI](https://closedloop.sh/docs/mcp-server/overview) is an example of documentation an index can point to while the underlying service requires authenticated workspace access.
+The [public CLI command reference for ClosedLoop AI](https://closedloop.sh/docs/cli/commands) is an example of reference documentation an index can point to while workspace operations continue to require authenticated access.
 
 Keep access tokens, signed private URLs, customer identifiers, and workspace records out of the public index and linked public files. Describe how to obtain authorized access instead of embedding credentials. An index helps an agent find documentation; it does not change the permissions of any linked service.
 
