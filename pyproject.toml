@@ -12,7 +12,7 @@ authors = [{name = "Jeremy Howard", email = "github@jhoward.fastmail.fm"}]
 keywords = ['nbdev', 'jupyter', 'notebook', 'python', 'LLMs', 'NLP']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
 dependencies = ['fastcore>=1.12.9', 'mistletoe']
-version = "0.0.8"
+version = "0.0.9"
 
 [project.urls]
 Repository = "https://github.com/AnswerDotAI/llms-txt"
