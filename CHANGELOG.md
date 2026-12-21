@@ -2,6 +2,18 @@
 
 <!-- do not remove -->
 
+## 0.0.8
+
+### Breaking Changes
+
+- Support llms.txt v2.1 Base URL and relative links; remove llms_txt2ctx ([#190](https://github.com/AnswerDotAI/llms-txt/pull/190)), thanks to [@jph00](https://github.com/jph00)
+
+### Bug Fixes
+
+- Handle BOM and CRLF input ([#200](https://github.com/AnswerDotAI/llms-txt/pull/200)), thanks to [@jph00](https://github.com/jph00)
+- Fix Python <3.12 f-string quoting in parse_llms_file and migrate to fastship ([#192](https://github.com/AnswerDotAI/llms-txt/pull/192)), thanks to [@jph00](https://github.com/jph00)
+
+
 ## 0.0.7
 
 ### Bugs Squashed
