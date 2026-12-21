@@ -1,1 +1,1 @@
-nbs/index.qmd
+ship/index.md

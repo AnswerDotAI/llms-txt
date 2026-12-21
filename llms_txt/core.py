@@ -9,6 +9,7 @@ __all__ = ['opt_re', 'named_re', 'search', 'parse_link', 'parse_llms_file']
 
 # %% #484b1085
 import re
+from .miniparse import parse_llms_txt, _link
 
 # %% #38bed7c7
 from fastcore.utils import *
@@ -30,34 +31,9 @@ def search(pat, txt, flags=0):
 # %% #5e8cbd7d
 def parse_link(txt):
     "Parse a link section from llms.txt"
-    title = named_re('title', r'[^\]]+')
-    url = named_re('url', r'[^\)]+')
-    desc = named_re('desc', r'.*')
-    desc_pat = opt_re(fr":\s*{desc}")
-    pat = fr'-\s*\[{title}\]\({url}\){desc_pat}'
-    return m.groupdict() if (m:=re.search(pat, txt)) else None
-
-# %% #23dee0c8
-def _parse_links(links): return [r for l in re.split(r'\n+', links.strip()) if l.strip() and (r:=parse_link(l))]
-
-# %% #60a080c3
-def _parse_llms(txt):
-    start,*rest = re.split(r'^##\s+(.*?$)', txt, flags=re.MULTILINE)
-    sects = {k: _parse_links(v) for k,v in dict(chunked(rest, 2)).items()}
-    return start.strip(), sects
+    return search(_link, txt)
 
 # %% #32b8641d
 def parse_llms_file(txt):
     "Parse llms.txt file contents in `txt` to an `AttrDict`"
-    start,sects = _parse_llms(txt)
-    title = named_re('title', r'.+?$')
-    summ = named_re('summary', '.+?$')
-    summ_pat = opt_re(fr"\n+^>\s*{summ}$")
-    base = named_re('base_url', r'https?://\S+')
-    base_pat = opt_re(fr"\n+^Base URL:\s*{base}[ \t]*$")
-    info = named_re('info', '.*')
-    pat = fr'^#\s*{title}{summ_pat}{base_pat}' + opt_re(fr"\n+{info}")
-    d = search(pat, start, (re.MULTILINE|re.DOTALL))
-    if d['base_url']: d['base_url'] = f"{d['base_url'].rstrip('/')}/"
-    d['sections'] = sects
-    return dict2obj(d)
+    return dict2obj(parse_llms_txt(txt))

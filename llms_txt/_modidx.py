@@ -9,14 +9,12 @@ d = { 'settings': { 'branch': 'main',
                                'llms_txt.core.named_re': ('core.html#named_re', 'llms_txt/core.py'),
                                'llms_txt.core.search': ('core.html#search', 'llms_txt/core.py'),
                                'llms_txt.core.parse_link': ('core.html#parse_link', 'llms_txt/core.py'),
-                               'llms_txt.core._parse_links': ('core.html#_parse_links', 'llms_txt/core.py'),
-                               'llms_txt.core._parse_llms': ('core.html#_parse_llms', 'llms_txt/core.py'),
-                               'llms_txt.core.parse_llms_file': ('core.html#parse_llms_file', 'llms_txt/core.py')}}}
+                               'llms_txt.core.parse_llms_file': ('core.html#parse_llms_file', 'llms_txt/core.py')},
+            'llms_txt.miniparse': { 'llms_txt.miniparse.chunked': ('intro.html#chunked', 'llms_txt/miniparse.py'),
+                                    'llms_txt.miniparse.parse_llms_txt': ('intro.html#parse_llms_txt', 'llms_txt/miniparse.py')}}}
 
 docs = { 'Docs': [('Changes', 'changes.md', '')],
-  'Code': [ ('Python module', 'intro.md', 'Parse llms.txt files into structured Python objects'),
-            'llms_txt.core',
-            ('JavaScript', 'llmstxt-js.md', '')],
+  'Code': ['llms_txt.miniparse', 'llms_txt.core', ('JavaScript', 'llmstxt-js.md', '')],
   'Editors and IDEs': [('`ed`, the standard text editor', 'ed.md', '')],
   'Tutorials': [ ('llms.txt in Different Domains', 'domains.md', ''),
                  ( 'How to help LLMs understand your nbdev project',
