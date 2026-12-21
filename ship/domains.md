@@ -54,3 +54,40 @@ And here is an example lunch menu taken from [Franklin's BBQ](https://franklinbb
 | Potato Salad      | 4             |
 | Slaw              | 4             |
 ```
+
+## Authenticated applications
+
+A service with private user workspaces can publish an `llms.txt` for its public developer documentation. Keep the index focused on information an agent can read before signing in: setup instructions, authentication requirements, API references, and usage limits. Access to workspace records still follows the service's normal authentication and authorization rules.
+
+For example, a fictional service could publish the following file at `https://example.com/docs/llms.txt`. All names and paths in this example are placeholders:
+
+```markdown
+# Example Workspace developer documentation
+
+> Public documentation for connecting to Example Workspace. Customer workspace records require an authenticated account and the appropriate permissions.
+
+Base URL: https://example.com/docs/
+
+Use the documented authentication flow before requesting workspace data.
+This public index covers documentation only.
+
+## Getting started
+
+- [Overview](overview.md): What the service does and how to connect.
+- [Authentication](authentication.md): Credentials, permissions, and account setup.
+
+## Reference
+
+- [REST API](api/reference.md): Available operations and their requirements.
+- [CLI commands](cli/commands.md): Commands, options, and workspace requirements.
+- [MCP connection guide](mcp/overview.md): Connect a client using the service's supported authentication flow.
+
+## Optional
+
+- [Usage limits](reference/limits.md): Quotas, pagination, and error responses.
+```
+
+The [public CLI command reference for ClosedLoop AI](https://closedloop.sh/docs/cli/commands) is an example of reference documentation an index can point to while workspace operations continue to require authenticated access.
+
+Keep access tokens, signed private URLs, customer identifiers, and workspace records out of the public index and linked public files. Describe how to obtain authorized access instead of embedding credentials. An index helps an agent find documentation; it does not change the permissions of any linked service.
+
