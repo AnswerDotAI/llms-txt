@@ -160,6 +160,7 @@ And various libraries and plugins are available to integrate the llms.txt specif
 - [`llms-txt-php`](https://github.com/raphaelstolt/llms-txt-php) - A library for writing and reading llms.txt Markdown files
 - [`VS Code PagePilot Extension`](https://dmux.github.io/pagepilot) - PagePilot is a VS Code Chat participant that automatically loads external context (documentation, APIs, README files) to provide enhanced responses.
 - [`server-llm-txt`](https://github.com/mcp-get/community-servers/tree/main/src/server-llm-txt) - MCP server that lets agents fetch and search llms.txt files
+- [`@llms-txt-wg/validator`](https://www.npmjs.com/package/@llms-txt-wg/validator) - Zero-dependency TypeScript CLI and library for validating llms.txt files (local or live URLs) against Core/Recommended/Extended levels ([source](https://github.com/llms-txt-wg/validator))
 
 ## Next steps
 
