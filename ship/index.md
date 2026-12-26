@@ -45,6 +45,8 @@ At the moment the most widely and easily understood format for language models i
 
 The `llms.txt` file is unusual in that it uses Markdown to structure the information rather than a classic structured format such as XML. The reason for this is that we expect many of these files to be read by language models and agents. Having said that, the information in llms.txt follows a specific format and can be read using standard programmatic-based tools.
 
+Serve `llms.txt` files with a `Content-Type` of `text/markdown` or `text/plain`, with `charset=utf-8`. Both are in use, so clients should accept either.
+
 The llms.txt file spec is for files named `llms.txt`, at the root path `/llms.txt` of a website or at any subpath (e.g. `/docs/llms.txt`). A file covers the URLs under its path, and where more than one file applies, agents should use the most specific one. A file following the spec contains the following sections as markdown, in the specific order:
 
 - An optional byte-order mark (BOM)
