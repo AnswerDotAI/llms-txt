@@ -160,7 +160,7 @@ And various libraries and plugins are available to integrate the llms.txt specif
 - [`llms-txt-php`](https://github.com/raphaelstolt/llms-txt-php) - A library for writing and reading llms.txt Markdown files
 - [`VS Code PagePilot Extension`](https://dmux.github.io/pagepilot) - PagePilot is a VS Code Chat participant that automatically loads external context (documentation, APIs, README files) to provide enhanced responses.
 - [`server-llm-txt`](https://github.com/mcp-get/community-servers/tree/main/src/server-llm-txt) - MCP server that lets agents fetch and search llms.txt files
-- [`geo-seo-audit`](https://github.com/tlonaiagent-maker/geo-seo-audit) - Zero-dependency MIT CLI, MCP server and GitHub Action that audits a site's llms.txt, llms-full.txt, AI crawler access and JSON-LD over plain HTTP
+- [`geo-seo-audit`](https://github.com/tlonaiagent-maker/geo-seo-audit) - MIT-licensed CLI, MCP server and GitHub Action that audits a site's llms.txt, llms-full.txt, AI crawler access and JSON-LD over plain HTTP
 
 ## Next steps
 
